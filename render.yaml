@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: banquillo-multijugador
+    runtime: python
+    plan: free
+    buildCommand: "echo 'Banquillo no necesita dependencias externas'"
+    startCommand: "python server.py"

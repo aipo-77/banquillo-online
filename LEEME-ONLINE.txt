@@ -1,0 +1,18 @@
+BANQUILLO - DESPLIEGUE ONLINE (Render)
+
+Este proyecto ya utiliza la variable PORT y escucha en 0.0.0.0, por lo que puede ejecutarse como servicio web.
+
+PASOS:
+1. Sube el contenido de esta carpeta a un repositorio de GitHub.
+2. En Render, crea un servicio nuevo de tipo Web Service y conecta ese repositorio.
+3. Render puede detectar render.yaml. Si pide los comandos manualmente:
+   Build Command: echo 'Banquillo no necesita dependencias externas'
+   Start Command: python server.py
+4. Cuando Render termine, abre la URL https://....onrender.com.
+5. Entra en Multijugador, crea una sala y comparte el código y la URL con tus amigos.
+
+IMPORTANTE:
+- El servidor debe permanecer desplegado para que funcione el multijugador.
+- El plan gratuito puede apagar temporalmente el servicio cuando no se usa; la primera visita puede tardar en arrancar.
+- El almacenamiento actual usa salas.json en el disco local. En servicios gratuitos con disco efímero, las salas pueden desaparecer al reiniciar o volver a desplegar.
+- El servidor actual no tiene cuentas ni autenticación: no publiques datos personales ni uses contraseñas reales. El código de sala no debe considerarse una protección fuerte.

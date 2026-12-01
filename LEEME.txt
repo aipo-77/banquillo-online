@@ -1,0 +1,15 @@
+BANQUILLO - MULTIJUGADOR EN RED LOCAL
+
+1. Instala Python 3 si no lo tienes (https://www.python.org/downloads/, marca "Add to PATH").
+2. Haz doble clic en iniciar-multijugador.bat (en Mac/Linux: ./iniciar-multijugador.sh).
+   Se abre el juego en tu navegador y la ventana negra muestra las direcciones para tus amigos.
+3. Tus amigos, conectados a tu misma red wifi o cable, abren en su navegador la direccion
+   "Tus amigos" que aparece (por ejemplo http://192.168.1.20:8080).
+   Si Windows pregunta por el cortafuegos, permite el acceso en redes privadas.
+4. En el juego: Multijugador > Crear sala. Pasa el codigo de 5 letras a tus amigos.
+
+Para jugar por internet sin estar en la misma red, usad una VPN privada (Tailscale o ZeroTier)
+y que tus amigos usen la IP de la VPN, o un tunel como ngrok o Cloudflare Tunnel.
+Quien conozca la direccion y el puerto puede entrar, asi que no la publiques.
+
+Las salas se guardan en salas.json y se borran solas a los 3 dias.
