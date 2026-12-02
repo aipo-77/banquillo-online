@@ -336,7 +336,9 @@ else step(e.k,sc)}
 const FM={"4-3-3":[1,4,3,3],"4-4-2":[1,4,4,2],"5-3-2":[1,5,3,2]},PS=["POR","DEF","MED","DEL"];
 const seed=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))%2147483646+1;return()=>(h=h*48271%2147483647)/2147483647};
 const value=q=>Math.max(1,Math.round(budget(q.r)*(q.a<24?1.3:q.a>31?.6:1)/3)),wage=q=>Math.max(1,Math.round(value(q)/10));
-const ROSTER={/* "Club":[["Nombre Apellido","POR|DEF|MED|DEL",edad],...] solo datos verificados */};
+// plantillas oficiales 2026-27 (web de cada club). Los clubes que no estén aquí usan etiquetas de posición
+const ROSTER={"Real Madrid":[["Thibaut Courtois","POR"],["Andriy Lunin","POR"],["Raúl Asencio","DEF"],["Éder Militão","DEF"],["Dean Huijsen","DEF"],["Trent Alexander-Arnold","DEF"],["Ibrahima Konaté","DEF"],["Marc Cucurella","DEF"],["Álvaro Carreras","DEF"],["Antonio Rüdiger","DEF"],["Ferland Mendy","DEF"],["Denzel Dumfries","DEF"],["Jude Bellingham","MED"],["Eduardo Camavinga","MED"],["Federico Valverde","MED"],["Aurélien Tchouaméni","MED"],["Arda Güler","MED"],["Bernardo Silva","MED"],["Thiago Pitarch","MED"],["Vinícius Jr.","DEL"],["Endrick","DEL"],["Kylian Mbappé","DEL"],["Rodrygo","DEL"],["Carlos Espí","DEL"],["Brahim Díaz","DEL"],["Yan Diomande","DEL"]],
+"Barcelona":[["Wojciech Szczęsny","POR"],["Joan García","POR"],["Dominik Livaković","POR"],["João Cancelo","DEF"],["Alejandro Balde","DEF"],["Pau Cubarsí","DEF"],["Xavi Espart","DEF"],["Andreas Christensen","DEF"],["Gerard Martín","DEF"],["Jules Koundé","DEF"],["Eric García","DEF"],["Brian Fariñas","MED"],["Gavi","MED"],["Fermín López","MED"],["Pedri","MED"],["Rodrigo","MED"],["Dani Olmo","MED"],["Frenkie de Jong","MED"],["Marc Bernal","MED"],["Gabriel Jesus","DEL"],["Lamine Yamal","DEL"],["Raphinha","DEL"],["Karim Adeyemi","DEL"],["Anthony Gordon","DEL"],["Roony Bardghji","DEL"],["Jesse Bisiwu","DEL"],["Hamza Abdelkarim","DEL"]]};
 function squadOf(n){const R=seed(n),pick=a=>a[R()*a.length|0],base=TM(n).r,ro=ROSTER[n];if(ro)return ro.map(([nm,p,a])=>({n:nm,p,w:[0,1,3,6][PS.indexOf(p)],r:Math.min(95,base+Math.round(R()*9-6)),a:a||25,f:0}));return"0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3".split(",").map((k,i)=>({n:["Portero","Defensa","Medio","Delantero"][k]+" "+(i+1)+" ("+n+")",p:PS[k],w:[0,1,3,6][k],r:Math.min(95,base+Math.round(R()*9-6)),a:17+(R()*18|0),f:0}))}
 const avg=l=>l.reduce((t,q)=>t+q.r+q.f/2,0)/(l.length||1);
 function best(list,fm,out={}){return FM[fm].flatMap((c,k)=>list.filter(q=>q.p==PS[k]&&!out[q.n]).sort((a,b)=>b.r+b.f-a.r-a.f).slice(0,c))}
@@ -521,6 +523,7 @@ return`<div class="grid"><select data-k="sg" aria-label="Liga">${G.map((g,i)=>op
 function render(){
 document.documentElement.classList.toggle("champions-live",mpEsCL());
 if(M)return live();
+if(S&&tab=="partido"&&!introOn&&W.clIntro!=season()){try{const c=current();if(c&&c.e.t=="E"&&c.m){W.clIntro=season();clIntro(()=>{})}}catch(e){}}
 const on=k=>tab==k||k=="copa"&&TT[tab];
 const side=`<aside><h1>⚽ Banquillo</h1>${S?`<div class="me-card">${crest(W.me,44)}<span><b>${W.me}</b><small>OVR ${TM(W.me).r} · ${season()}</small></span></div>`:""}${[["partido","📅 Calendario"],["club","👕 Equipo"],["tabla","📊 Clasificación"],["copa","🏆 Torneos"],["office","💼 Despacho"],["squad","🧍 Plantilla"],["market","🔁 Mercado"],["news","📰 Noticias"],["stats","📈 Estadísticas"],["history","📜 Historial"],["amistoso","🤝 Amistoso"],["mp","🌐 Multijugador"],["saves","💾 Partidas"]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${on(k)}">${t}</button>`).join("")}<button data-do="full">⛶ Pantalla completa (F)</button></aside>`;
 let h="";
