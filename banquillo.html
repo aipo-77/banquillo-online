@@ -508,7 +508,7 @@ return`<div class="grid"><select data-k="sg" aria-label="Liga">${G.map((g,i)=>op
 <h2>Local y visitante</h2><div class="box"><table><tr>${["","PJ","V","E","D","GF","GC","Pts"].map(a=>`<th>${a}</th>`).join("")}</tr>${[["Local",half(true)],["Visitante",half(false)]].map(([a,y])=>`<tr><td class="n">${a}</td>${[y.pj,y.g,y.e,y.p,y.f,y.c,y.pt].map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table></div>
 <div class="grid">${recap(n,m)}${tourCard("Partidos de liga","",L,n)}${m["Fase de ascenso"].length?tourCard("Fase de ascenso","",m["Fase de ascenso"],n):""}</div><h2>Líderes de su liga</h2><div class="grid">${top("Mejor ataque",(a,b)=>b.f-a.f,y=>y.f)}${top("Mejor defensa",(a,b)=>a.c-b.c,y=>y.c)}${top("Más victorias",(a,b)=>b.g-a.g,y=>y.g)}${top("Mayor OVR",(a,b)=>TM(b.n).r-TM(a.n).r,y=>TM(y.n).r)}</div>`}
 function render(){
-document.documentElement.classList.remove("champions-live");
+document.documentElement.classList.toggle("champions-live",mpEsCL());
 if(M)return live();
 const on=k=>tab==k||k=="copa"&&TT[tab];
 const side=`<aside><h1>⚽ Banquillo</h1>${S?`<div class="me-card">${crest(W.me,44)}<span><b>${W.me}</b><small>OVR ${TM(W.me).r} · ${season()}</small></span></div>`:""}${[["partido","📅 Calendario"],["club","👕 Equipo"],["tabla","📊 Clasificación"],["copa","🏆 Torneos"],["office","💼 Despacho"],["squad","🧍 Plantilla"],["market","🔁 Mercado"],["news","📰 Noticias"],["stats","📈 Estadísticas"],["history","📜 Historial"],["amistoso","🤝 Amistoso"],["mp","🌐 Multijugador"],["saves","💾 Partidas"]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${on(k)}">${t}</button>`).join("")}<button data-do="full">⛶ Pantalla completa (F)</button></aside>`;
@@ -527,13 +527,7 @@ if(tab=="history")h=historyPage()}
 if(S){check();save()}
 app.innerHTML=`<div class="app">${side}<section class="view">${h}</section></div>`}
 function live(){
-const esChampions = M.comp?.startsWith("Champions League");
-
-document.documentElement.classList.toggle(
-  "champions-live",
-  !!esChampions
-);
-
+document.documentElement.classList.toggle("champions-live",mpEsCL());
 const m=M,end=m.min>=m.end,p=poss(m),e=m.ev[0],g=m.ev.find(x=>x.g&&x.i!=null&&m.min-x.m<4),a=m.bx??50;
 m.bx=end?50:e&&e.m==m.min&&e.i!=null?(e.i?(e.g?4:15):(e.g?96:85)):25+Math.random()*50;
 app.innerHTML=`<div class="view live"><div>`+board(m.t[0].n,m.g.join("-"),m.t[1].n,end?"Final del partido":"En directo, minuto "+lbl(m.min),"c-L")+`<div class="bar" style="margin-top:8px"><u style="width:${m.min/m.end*100}%"></u></div><div class="pitch"><i class="ball" style="--a:${a}%;--b:${m.bx}%;top:${25+Math.random()*45}%"></i>${g&&!end?`<strong class="${g.m==m.min?"pop":""}">¡GOOOL!<small>${m.t[g.i].n}</small></strong>`:""}</div><div class="row">${end?'<button class="go" data-do="done">Continuar</button>':`<button data-do="pause">${timer?"Pausar":"Reanudar"}</button><button data-do="skip">Ir al final</button>${m.xi&&m.subs<5?`<button data-do="subs">🔁 Cambios (${m.subs} de 5)</button>`:""}`}</div>${!end&&m.panel&&m.xi&&m.subs<5?`<div class="card"><p>${m.out?`Sale ${m.out}. Elige quién entra.`:"Elige quién sale."}</p><div class="row">${squad().list.filter(x=>m.out?!m.xi.includes(x.n)&&!m.used.includes(x.n)&&!form().inj[x.n]:m.xi.includes(x.n)).map(x=>`<button data-a="${m.out?"in":"out"}" data-v="${x.n}">${x.p} ${x.n} (${x.r})</button>`).join("")}</div></div>`:""}${!end&&m.mine>=0?tactics():""}<div class="box">${[["Posesión %",p,100-p],["Tiros",...m.sh],["Goles esperados (xG)",...m.xg.map(v=>+v.toFixed(2))],["Córners",...m.co],["Faltas",...m.fo],["A puerta",...m.on],["Amarillas",...m.y],["Rojas",...m.red]].map(([n,x,y])=>`<div class="stat"><b>${x}</b><span>${n}</span><b>${y}</b><div class="bar"><u style="width:${x+y?x/(x+y)*100:50}%"></u></div></div>`).join("")}</div></div><div><h2>Narración</h2><div class="box feed">${m.ev.map(x=>`<div class="ev${x.g?" gol":""}">${lbl(x.m)}’ ${x.x}</div>`).join("")||'<div class="ev">Rueda el balón.</div>'}</div></div></div>`}
@@ -666,6 +660,8 @@ const comps=[["Copa",R.cup],...R.eu.map((e,j)=>[EUN[j],e.a])].map(([n,a])=>`<det
 main=`${act}${lastB}<h2>Competiciones</h2>${comps}<h2>Liga</h2>${gtable(mpTable(),"mp","scroll",names)}${R.last?.length?`<h2>Resultados de la última fecha</h2>${rows(R.last.map(m=>[m[1],m[3].join(" - "),m[2]]))}`:""}`}
 const hist=(R.hist||[]).map(h=>`<div class="ev"><small>${h.y}-${(h.y+1)%100}</small><br>Liga: ${h.lg}. Copa: ${h.cup}.${h.eu.map((w,j)=>` ${EUN[j]}: ${w}.`).join("")}<br><small>${h.pos}</small></div>`).join("");
 return`<h2>Sala <span class="chip">${MP.code}</span> · ${G[R.lg].name} · ${R.y}-${(R.y+1)%100}</h2>${err}<div class="cols"><div>${main}</div><div><h2>Jugadores</h2><div class="box">${who}</div>${leave}<p>Código de la sala: <strong>${MP.code}</strong></p>${hist?`<h2>Palmarés</h2><div class="box">${hist}</div>`:""}</div></div>`}
+// la página se pone azul mientras te toca un partido de Champions (antes y durante el directo) y vuelve al color normal al terminarlo
+function mpEsCL(){if(tab!="mp"||!MP.room||MP.room.st!="play")return false;if(M)return !!M.comp?.startsWith("Champions League")&&M.min<M.end;const m=mpMine();return !!m&&m.c.startsWith("Champions League")&&MP.sub[MP.uid]?.k!=m.key}
 function mpTable(){const R=MP.room,l=R.teams.map(n=>({n,pj:0,g:0,e:0,p:0,f:0,c:0,pt:0,l:[]})),fx=fixtures(l.length);(R.res||[]).forEach((r,j)=>r.forEach((x,k)=>fx[j][k].forEach((id,v)=>tally(l[id],x[v],x[1-v]))));return l.sort((a,b)=>b.pt-a.pt||(b.f-b.c)-(a.f-a.c)||b.f-a.f)}
 // en multijugador se muestran los OVR de la sala, nunca los de tu carrera individual
 function shown(n){if(tab!="mp")return TM(n);const t=mpT(n),d=MP.room?.ov?.[n]||0;return t&&{n,r:t.r+d,dv:d}}
