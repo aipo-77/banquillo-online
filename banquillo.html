@@ -889,7 +889,7 @@ function render(){
 aplicaTema();
 if(M)return live();
 const on=k=>tab==k||k=="copa"&&TT[tab];
-const side=`<aside><h1>⚽ Banquillo</h1>${S?`<div class="me-card">${crest(W.me,44)}<span><b>${W.me}</b><small>OVR ${TM(W.me).r} · ${season()}</small></span></div>`:""}${[["partido","📅 Calendario"],["club","👕 Equipo"],["tabla","📊 Clasificación"],["copa","🏆 Torneos"],["office","💼 Despacho"],["squad","🧍 Plantilla"],["market","🔁 Mercado"],["news","📰 Noticias"],["stats","📈 Estadísticas"],["history","📜 Historial"],["amistoso","🤝 Amistoso"],["mp","🌐 Multijugador"],["saves","💾 Partidas"]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${on(k)}">${t}</button>`).join("")}<button data-do="full">⛶ Pantalla completa (F)</button></aside>`;
+const side=`<aside><h1>⚽ Banquillo</h1>${S?`<div class="me-card">${crest(W.me,44)}<span><b>${W.me}</b><small>OVR ${TM(W.me).r} · ${season()}</small></span></div>`:""}${[["partido","📅 Calendario"],["club","👕 Equipo"],["tabla","📊 Clasificación"],["copa","🏆 Torneos"],["office","💼 Despacho"],["squad","🧍 Plantilla"],["market","🔁 Mercado"],["news","📰 Noticias"],["stats","📈 Estadísticas"],["history","📜 Historial"],["amistoso","🤝 Amistoso"],["mp","🌐 Multijugador"],["saves","💾 Partidas"]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${on(k)}">${t}</button>`).join("")}<button data-do="full">⛶ Pantalla completa (F)</button><small style="color:var(--mut);padding:10px 12px 0;font-size:11px">Versión 10-12-2026 · entrar a mitad de partida</small></aside>`;
 let h="";
 if(tab=="saves")h=savesView();else if(tab=="mp")h=mpPage();
 else if(tab=="amistoso"){const L=v=>G.map((g,i)=>`<optgroup label="${g.name}">${g.t.map((t,j)=>opt(i+":"+j,t.n,v)).join("")}</optgroup>`).join("");
