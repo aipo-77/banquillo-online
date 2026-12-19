@@ -101,6 +101,47 @@ aside button{flex:none;white-space:nowrap;border-radius:99px;padding:8px 14px;fo
 aside button[data-tab=tabla],aside button[data-tab=amistoso]{margin-top:0}aside button:before{display:none!important}
 .view{padding:18px 14px 44px}.day{min-height:84px;padding:7px 1px}.day b{font-size:21px}.side{font-size:16px}.board>b{font-size:52px}.board .cr{width:54px;height:54px}.meters{grid-template-columns:1fr;gap:12px}.tiles b{font-size:24px}h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== INTERFAZ MODO CARRERA (estilo EA FC 26) ===== */
+:root:root{color-scheme:dark;--bg:#070b11;--card:#101824;--ink:#eef4ff;--mut:#8fa1b8;--line:#1f2d40;--soft:#172335;--acc:#19e0a8;--on:#02130e;--tint:#19e0a81f;--board:#0b1626}
+html,body{background:var(--bg)}
+body{background:radial-gradient(900px 480px at 88% -8%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),radial-gradient(800px 520px at -8% 30%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+h2{font:italic 800 17px "Barlow Condensed",Manrope,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--ink);display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:4px;height:16px;background:var(--acc);transform:skewX(-18deg);flex:none}
+.card>h2:before,.cols>div>h2:first-child:before{display:inline-block}
+.app.fc{display:block}.app.fc .view{padding:22px 32px 120px;max-width:1500px}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:45;display:flex;align-items:stretch;gap:26px;padding:0 28px;height:66px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .club{display:flex;align-items:center;gap:12px;min-width:0;line-height:1.15}.topbar .club b{display:block;font:italic 800 21px "Barlow Condensed",Manrope,sans-serif;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}.topbar .club small{color:var(--mut);font-size:11px;white-space:nowrap}
+.mainnav{display:flex;align-items:stretch;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.mainnav button,.subnav button{background:none;border:0;border-radius:0;color:var(--mut);font:italic 800 15px "Barlow Condensed",Manrope,sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:0 20px;position:relative;white-space:nowrap}
+.mainnav button:hover,.subnav button:hover{color:var(--ink);background:var(--soft);border-color:transparent}
+.mainnav button[aria-pressed=true]{color:var(--ink);background:linear-gradient(180deg,transparent,var(--tint))}
+.mainnav button[aria-pressed=true]:after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.topbar .chips{display:flex;align-items:center;gap:8px}.topbar .chip{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:5px 11px;font-weight:800;white-space:nowrap}
+.topbar .ico{padding:7px 11px;background:var(--soft);border-radius:3px}
+.subnav{display:flex;gap:6px;padding:0 28px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 60%,transparent);overflow-x:auto;scrollbar-width:none}
+.subnav button[aria-pressed=true],.mainnav button[aria-pressed=true]{border-color:transparent}.subnav button[aria-pressed=true]{background:none;color:var(--acc)}.week .day.today b,.week .day.today small{color:var(--acc)}
+.subnav button{font-size:13px;padding:11px 16px}.subnav button[aria-pressed=true]{color:var(--acc)}.subnav button[aria-pressed=true]:after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--acc)}
+.card,.hero{border-radius:0;border:1px solid var(--line);background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--card) 80%,var(--bg)));clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.box,.gt,.facts{border-radius:3px;background:var(--card);border-color:var(--line)}
+.board{border-radius:0;border:1px solid var(--line);border-top:3px solid var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--board) 82%,var(--acc)) -40%,var(--board) 55%);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);padding:26px 16px 30px}
+.board>b{font:italic 800 76px/1 "Barlow Condensed",Manrope,sans-serif;letter-spacing:.02em}.board>small{font:700 12px Manrope;text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}
+.side{font:italic 800 21px "Barlow Condensed",Manrope,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+button{border-radius:3px;border-color:var(--line);background:var(--soft)}
+button.go,.row button.go,.ctx button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font:italic 800 17px "Barlow Condensed",Manrope,sans-serif;text-transform:uppercase;letter-spacing:.1em;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:12px 30px;border-radius:0}
+button.go:hover{filter:brightness(1.1);box-shadow:none}
+.row.seg{background:var(--soft);border:1px solid var(--line);border-radius:3px}.row.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.day{border-radius:0;background:var(--soft)}.day.today{background:var(--tint);border-color:var(--acc)}
+.tiles-fc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tiles-fc .tl{background:linear-gradient(160deg,var(--card),var(--soft));border:1px solid var(--line);border-left:3px solid var(--acc);padding:12px 16px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);min-width:0}
+.tiles-fc small{display:block;color:var(--mut);font:700 11px Manrope;text-transform:uppercase;letter-spacing:.12em}.tiles-fc b{display:block;font:italic 800 32px/1.1 "Barlow Condensed",Manrope,sans-serif;margin-top:2px}.tiles-fc i{font-style:normal;color:var(--mut);font-size:12px}.tiles-fc .bar{margin-top:6px}
+.ctx{position:fixed;left:0;right:0;bottom:0;z-index:44;height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px calc(env(safe-area-inset-bottom,0px)) ;background:linear-gradient(0deg,var(--bg) 40%,color-mix(in srgb,var(--bg) 70%,transparent));border-top:1px solid var(--line)}
+.ctx .hint{color:var(--mut);font-size:12px}.ctx kbd{display:inline-block;min-width:22px;text-align:center;font:800 12px Manrope;background:var(--soft);border:1px solid var(--line);border-bottom-width:3px;border-radius:3px;padding:1px 6px;margin-right:6px;color:var(--ink)}
+.ctx>div{display:flex;gap:10px;align-items:center}.ctx button:not(.go){font:italic 800 15px "Barlow Condensed",Manrope,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:11px 20px}
+.gt th{background:var(--soft);font:700 11px Manrope;text-transform:uppercase;letter-spacing:.08em}
+.view.live{padding-bottom:40px}
+@media(max-width:1040px){.tiles-fc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.topbar{flex-wrap:wrap;height:auto;gap:6px;padding:8px 12px 0}.topbar .chips{margin-left:auto}.topbar .chip{display:none}.mainnav{order:3;flex:1 0 100%}.mainnav button{padding:10px 14px;font-size:14px}.subnav{padding:0 8px}.app.fc .view{padding:14px 12px 120px}.tiles-fc{grid-template-columns:repeat(2,minmax(0,1fr))}.board>b{font-size:52px}.ctx{padding:0 12px;height:68px}.ctx .hint{display:none}.ctx>div{width:100%}.ctx>div button{flex:1;padding:11px 8px}}
 /* TEMA ESPECIAL CHAMPIONS LEAGUE */
 :root.champions-live {
   color-scheme: dark;
@@ -887,25 +928,31 @@ return`<div class="grid"><select data-k="sg" aria-label="Liga">${G.map((g,i)=>op
 <div class="hero"><div>${crest(n,64)}<span><h3>${n}</h3><p>${G[gi].name} · OVR ${t.r}</p>${dots(x.l)}</span></div></div><h2>Estadísticas de liga</h2><div class="facts">${facts.map(([a,v])=>`<span><b>${v}</b>${a}</span>`).join("")}</div>
 <h2>Local y visitante</h2><div class="box"><table><tr>${["","PJ","V","E","D","GF","GC","Pts"].map(a=>`<th>${a}</th>`).join("")}</tr>${[["Local",half(true)],["Visitante",half(false)]].map(([a,y])=>`<tr><td class="n">${a}</td>${[y.pj,y.g,y.e,y.p,y.f,y.c,y.pt].map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table></div>
 <div class="grid">${recap(n,m)}${tourCard("Partidos de liga","",L,n)}${m["Fase de ascenso"].length?tourCard("Fase de ascenso","",m["Fase de ascenso"],n):""}</div><h2>Líderes de su liga</h2><div class="grid">${top("Mejor ataque",(a,b)=>b.f-a.f,y=>y.f)}${top("Mejor defensa",(a,b)=>a.c-b.c,y=>y.c)}${top("Más victorias",(a,b)=>b.g-a.g,y=>y.g)}${top("Mayor OVR",(a,b)=>TM(b.n).r-TM(a.n).r,y=>TM(y.n).r)}</div>`}
+// ===== menú del modo carrera: grupos de pestañas, tarjetas de estado y barra «Continuar» =====
+const FCG=[["Inicio",["partido"]],["Plantilla",["squad","stats"]],["Fichajes",["market","news"]],["Competiciones",["tabla","copa","history"]],["Club",["club","office","amistoso"]],["Más",["mp","saves"]]],
+FCN={partido:"Calendario",squad:"Plantilla",stats:"Estadísticas",market:"Mercado",news:"Noticias",tabla:"Clasificación",copa:"Torneos",history:"Historial",club:"Equipo",office:"Despacho",amistoso:"Amistoso",mp:"Multijugador",saves:"Partidas"};
+function fcTiles(T,pos){const o=office(),x=T[pos-1];return`<div class="tiles-fc"><div class="tl"><small>Clasificación</small><b>${pos}.º</b><i>${x.pt} puntos</i></div><div class="tl"><small>Forma</small><b>${dots(x.l)}</b><i>Últimos 5</i></div><div class="tl"><small>Presupuesto</small><b>${o.money} M€</b><i>Objetivo: ${o.obj}.º</i></div><div class="tl"><small>Confianza</small><b>${o.conf}%</b><div class="bar"><u style="width:${o.conf}%"></u></div></div><div class="tl"><small>OVR del equipo</small><b>${TM(W.me).r}</b><i>${DIF[W.dif??1]}</i></div></div>`}
+function fcCtx(){const now=current(),over=!nextEv()&&!now;return`<footer class="ctx"><span class="hint"><kbd>F</kbd>Pantalla completa</span><div>${now?'<button data-do="sim">Simular partido</button><button class="go" data-do="play">Jugar partido</button>':over?'<button class="go" data-do="next">Nueva temporada</button>':'<button data-do="jump">Ir al próximo partido</button><button class="go" data-do="day">Continuar</button>'}</div></footer>`}
 function render(){
 aplicaTema();
 if(M)return live();
 const on=k=>tab==k||k=="copa"&&TT[tab];
-const side=`<aside><h1>⚽ Banquillo</h1>${S?`<div class="me-card">${crest(W.me,44)}<span><b>${W.me}</b><small>OVR ${TM(W.me).r} · ${season()}</small></span></div>`:""}${[["partido","📅 Calendario"],["club","👕 Equipo"],["tabla","📊 Clasificación"],["copa","🏆 Torneos"],["office","💼 Despacho"],["squad","🧍 Plantilla"],["market","🔁 Mercado"],["news","📰 Noticias"],["stats","📈 Estadísticas"],["history","📜 Historial"],["amistoso","🤝 Amistoso"],["mp","🌐 Multijugador"],["saves","💾 Partidas"]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${on(k)}">${t}</button>`).join("")}<button data-do="full">⛶ Pantalla completa (F)</button><small style="color:var(--mut);padding:10px 12px 0;font-size:11px">Versión 10-12-2026 · entrar a mitad de partida</small></aside>`;
+const ct=tab=="copa"||TT[tab]?"copa":tab,grupo=FCG.find(g=>g[1].includes(ct))||FCG[0];
+const side=`<header class="topbar"><div class="club">${S?crest(W.me,44):"<span style='font-size:30px'>⚽</span>"}<span><b>${S?W.me:"Banquillo"}</b><small>${S?`${grp().name} · OVR ${TM(W.me).r} · ${season()}`:"Modo carrera"}</small></span></div><nav class="mainnav">${FCG.map(([n,ts])=>`<button data-tab="${ts[0]}" aria-pressed="${ts.includes(ct)}">${n}</button>`).join("")}</nav><div class="chips">${S?`<span class="chip">📅 ${fmt(W.day||0,{day:"numeric",month:"short",year:"numeric"})}</span><span class="chip">💶 ${office().money} M€</span>`:""}<button class="ico" data-do="full" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button></div></header>${grupo[1].length>1?`<div class="subnav">${grupo[1].map(k=>`<button data-tab="${k}" aria-pressed="${k==ct}">${FCN[k]}</button>`).join("")}</div>`:""}`;
 let h="";
 if(tab=="saves")h=savesView();else if(tab=="mp")h=mpPage();
 else if(tab=="amistoso"){const L=v=>G.map((g,i)=>`<optgroup label="${g.name}">${g.t.map((t,j)=>opt(i+":"+j,t.n,v)).join("")}</optgroup>`).join("");
 h=`<h2>Amistoso entre cualquier equipo</h2><div class="card"><div class="grid"><label>Local<select data-k="fa">${L(fr.a)}</select></label><label>Visitante<select data-k="fb">${L(fr.b)}</select></label></div><div class="row"><button class="go" data-do="friendly">Jugar amistoso</button></div></div>`}
 else if(!S)h=picker();
 else{const g=grp(),T=table(),pos=T.findIndex(x=>x.n==W.me)+1;
-if(tab=="partido")h=homeView(T,pos);
+if(tab=="partido")h=fcTiles(T,pos)+homeView(T,pos);
 if(tab=="club")h=`<div class="cols"><div>${hero(g,T,pos)}<h2>Táctica</h2>${tactics()}<h2>Resultados de liga</h2><div class="box scroll">${S.res.map((r,j)=>{const k=F()[j].findIndex(q=>q.includes(S.me)),[a,b]=F()[j][k];return`<div class="res"><span>${g.t[a].n}</span><b>${r[k].join(" - ")}</b><span>${g.t[b].n}</span></div>`}).reverse().join("")||'<div class="ev">Aún no has jugado.</div>'}</div></div><div><h2>Cambiar o crear club</h2>${picker()}</div></div>`;
 if(tab=="tabla"){const i=lk??S.g,m=(W.res[i]||[]).length;h=`<select data-k="lg" aria-label="Liga">${G.map((x,j)=>opt(j,x.name,i)).join("")}</select><div><div><h2>${G[i].name}</h2>${tableHTML(table(i),G[i].d)}</div><div>${m?`<h2>Jornada ${m}</h2>`+roundRows(i,m-1):""}</div></div>`}
 if(tab=="copa"&&AMR(S?.g))tab=AMR(S.g)=="N"?"concacaf":AMR(S.g)=="A"?"afc":"libertadores";if(tab=="copa"||TT[tab]){const u=COMPS[TT[tab]],nm=u?u.n:"Copa del Rey";h=`<div class="row">${(AMR(S?.g)=="S"?[["libertadores","Copa Libertadores"],["sudamericana","Copa Sudamericana"]]:AMR(S?.g)=="N"?[["concacaf","Concacaf Champions Cup"]]:AMR(S?.g)=="A"?[["afc","AFC Champions League Elite"]]:[["copa","Copa del Rey"],["champions","Champions League"],["europa","Europa League"],["conference","Conference League"]]).map(([k,t])=>`<button data-tab="${k}" aria-pressed="${tab==k}">${t}</button>`).join("")}</div>`+tourCard("Tu recorrido",status(u?u.key:"cup",W.me),matches(W.me)[nm],W.me)+(u?clView(TT[tab]):cupView())}
 if(tab=="stats")h=statsPage();if(tab=="office")h=officePage()+extras();if(tab=="squad")h=squadPage();if(tab=="market")h=marketPage();if(tab=="news")h=newsPage();
 if(tab=="history")h=historyPage()}
 if(S){check();save()}
-app.innerHTML=`<div class="app">${side}<section class="view">${h}</section></div>`}
+app.innerHTML=`<div class="app fc">${side}<section class="view">${h}</section>${tab=="partido"&&S?fcCtx():""}</div>`}
 function live(){
 aplicaTema();
 const m=M,end=m.min>=m.end,p=poss(m),e=m.ev[0],g=m.ev.find(x=>x.g&&x.i!=null&&m.min-x.m<4),a=m.bx??50;
